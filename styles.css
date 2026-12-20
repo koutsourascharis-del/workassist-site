@@ -131,6 +131,15 @@ footer .email:hover{color:var(--ink);text-decoration:underline;text-underline-of
 .mini-panel .curve-box{padding:0 0 12px;background:transparent}
 .mini-panel .calc-trace{padding:0 0 12px;background:transparent;font-size:.8125rem}
 .confirm-box{padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--soft)}
+.ocr-extract{padding:14px 15px;margin-bottom:14px;border:1px solid var(--line);border-radius:var(--radius);background:#fafcfb}
+.ocr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:10px}
+.ocr-head h5{margin:0}
+.ocr-source{display:flex;flex-direction:column;gap:2px;text-align:right;font-size:.75rem;color:var(--muted);white-space:nowrap}
+.ocr-source .trace-label{font-size:.68rem}
+.ocr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ocr-item{padding:12px 13px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.ocr-item p:last-child{font-size:.85rem;line-height:1.5;margin-top:4px}
+.ocr-hint{margin-top:10px;line-height:1.45}
 .confirm-box>p:first-child{font-size:.9375rem;line-height:1.55}
 .confirm-label{display:flex;align-items:flex-start;gap:10px;margin-top:14px;font-size:.9375rem;font-weight:600;cursor:pointer}
 .confirm-label input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent);flex:0 0 auto}
@@ -151,5 +160,5 @@ footer .email:hover{color:var(--ink);text-decoration:underline;text-underline-of
 .step-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
 .step-counter{font-size:.8125rem;color:var(--muted);text-align:center}
 .button:disabled{opacity:.45;cursor:not-allowed}
-@media(max-width:800px){.data-grid,.calc-grid,.review-compare{grid-template-columns:1fr}.step-progress{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.data-grid,.calc-grid,.review-compare,.ocr-grid{grid-template-columns:1fr}.step-progress{grid-template-columns:repeat(3,minmax(0,1fr))}.ocr-head{flex-direction:column;gap:4px}.ocr-source{text-align:left}}
 @media(max-width:540px){.step-progress{grid-template-columns:repeat(2,minmax(0,1fr))}.step-card{padding:16px 14px}.step-footer{flex-wrap:wrap;gap:10px}.step-counter{order:-1;flex:1 0 100%}.step-footer .button{flex:1 1 0}.mini-panel{padding:12px}.data-table{min-width:620px}}
