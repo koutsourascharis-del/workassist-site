@@ -136,7 +136,8 @@ export function createQuote({ scenario = 'calculator' } = {}) {
   for (const item of pumpSelection.evaluated) {
     roles[item.code] = item.code === pump?.code ? 'selected' : item.status === 'valid' ? 'alternative' : item.status;
   }
-  const schedule = catalogue.map(item => ({ ...item, role: roles[item.code] }));
+  const evaluatedByCode = new Map([...hpSelection.evaluated, ...pumpSelection.evaluated].map(item => [item.code, item]));
+  const schedule = catalogue.map(item => ({ ...item, ...(evaluatedByCode.get(item.code) ?? {}), role: roles[item.code] }));
 
   const lines = [
     { code: heatPump.code, itemKey: 'heatPump', quantity: 1, unit: 'unit', price: heatPump.price, amount: heatPump.price },
