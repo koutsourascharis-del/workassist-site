@@ -140,6 +140,21 @@ footer .email:hover{color:var(--ink);text-decoration:underline;text-underline-of
 .ocr-item{padding:12px 13px;border:1px solid var(--line);border-radius:6px;background:#fff}
 .ocr-item p:last-child{font-size:.85rem;line-height:1.5;margin-top:4px}
 .ocr-hint{margin-top:10px;line-height:1.45}
+.contact-panel{gap:16px;justify-self:stretch;width:100%}
+.contact-direct-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:4px}
+.contact-actions .schedule-button{width:auto;max-width:none;min-height:42px;padding:10px 14px}
+.contact-form{padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;display:grid;gap:11px;text-align:left}
+.form-title{font-size:.9375rem;font-weight:600}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-field{display:grid;gap:5px;font-size:.8125rem;color:var(--muted)}
+.form-field input,.form-field textarea{width:100%;font:inherit;font-size:.9rem;color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:9px 10px;background:#fff}
+.form-field input:focus-visible,.form-field textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.form-field textarea{resize:vertical;min-height:78px}
+.contact-form .button{width:100%;max-width:280px;justify-self:start}
+.form-note{line-height:1.45}
+.form-status{color:var(--accent);font-weight:600}
+.contact-pricing{margin-top:0}
+@media(max-width:540px){.form-row{grid-template-columns:1fr}.contact-form .button{max-width:100%}}
 .confirm-box>p:first-child{font-size:.9375rem;line-height:1.55}
 .confirm-label{display:flex;align-items:flex-start;gap:10px;margin-top:14px;font-size:.9375rem;font-weight:600;cursor:pointer}
 .confirm-label input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent);flex:0 0 auto}

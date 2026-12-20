@@ -1,4 +1,4 @@
-import { createQuote } from './demo.mjs?v=20261221b';
+import { createQuote } from './demo.mjs?v=20261221c';
 
 const c = JSON.parse(document.getElementById('copy').textContent);
 const locale = c.lang === 'el' ? 'el-CY' : 'en-CY';
@@ -168,4 +168,27 @@ byId('scenario-calculator').addEventListener('click', () => { state.scenario = '
 byId('scenario-estimator').addEventListener('click', () => { state.scenario = 'estimator'; render(); });
 for (const view of ['document', 'spreadsheet']) byId(`${view}-view`).addEventListener('click', () => { state.view = view; render(); });
 byId('reset').addEventListener('click', resetFlow);
+const contactForm = byId('contact-form');
+if (contactForm) {
+  contactForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!contactForm.reportValidity()) return;
+    const data = new FormData(contactForm);
+    const name = String(data.get('name') || '').trim();
+    const company = String(data.get('company') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const message = String(data.get('message') || '').trim();
+    const body = [
+      `${c.formName}: ${name}`,
+      company ? `${c.formCompany}: ${company}` : null,
+      `${c.formEmail}: ${email}`,
+      '',
+      message
+    ].filter(line => line !== null).join('\n');
+    const subject = `${c.formSubject} — ${name}`;
+    const status = byId('form-status');
+    if (status) { status.textContent = c.formStatus; status.hidden = false; }
+    window.location.href = `mailto:${c.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+}
 render();
