@@ -1,4 +1,4 @@
-import { createQuote } from './demo.mjs?v=20261221d';
+import { createQuote } from './demo.mjs?v=20261221e';
 
 const c = JSON.parse(document.getElementById('copy').textContent);
 const locale = c.lang === 'el' ? 'el-CY' : 'en-CY';
